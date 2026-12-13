@@ -36,6 +36,9 @@
 - [Langfuse: every AI call traced, evaluated and costed](https://github.com/Lukus6/selfhost-runbooks/blob/main/langfuse.md)
 - [Beszel: one light page watching every server](https://github.com/Lukus6/selfhost-runbooks/blob/main/beszel.md)
 - [Authelia: one login and two-step check in front of every self-hosted app](https://github.com/Lukus6/selfhost-runbooks/blob/main/authelia.md)
+- [FreeScout: shared support inbox, no per-seat bill](https://github.com/Lukus6/selfhost-runbooks/blob/main/freescout.md)
+- [CasaOS: old computer becomes the home cloud](https://github.com/Lukus6/selfhost-runbooks/blob/main/casaos.md)
+- [Karakeep: bookmark library with AI tags you own](https://github.com/Lukus6/selfhost-runbooks/blob/main/karakeep.md)
 
 ## Reference
 

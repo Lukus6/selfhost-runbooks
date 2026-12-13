@@ -50,6 +50,9 @@ Test box for these notes: 4 vCPU (capped at 1.5 CPU), 8 GB RAM, Ubuntu 24.04, no
 | [Langfuse](langfuse.md) | Every AI call traced, evaluated and costed in one place | not tested yet | handbook from official docs; "prove your AI works" add-on for the local-AI service; MIT core, `ee/` folders under enterprise licence |
 | [Beszel](beszel.md) | One light page watching every server: history, containers, disk health, alerts | not tested yet | handbook from official docs; delivery-standard monitoring piece, hub + tiny agents; MIT |
 | [Authelia](authelia.md) | One login + two-step check in front of every self-hosted app | not tested yet | handbook from official docs; lighter SSO alternative to authentik for the office stack; Apache-2.0 |
+| [FreeScout](freescout.md) | Shared support inbox, unlimited agents, no per-seat bill | not tested yet | handbook from official docs; customer-facing piece for exporters and small shops; AGPL-3.0, paid modules never resold |
+| [CasaOS](casaos.md) | Old computer becomes the home cloud, apps one click | not tested yet | handbook from official docs; entry product for households; Apache-2.0, release pace slowed — verify before selling |
+| [Karakeep](karakeep.md) | Bookmark library with AI tags, Pocket replacement you own | not tested yet | handbook from official docs; collection layer beside the notes service; AGPL-3.0 |
 
 Measured times are collected in [TIMINGS.md](TIMINGS.md). Every problem I hit is in [TROUBLESHOOTING.md](TROUBLESHOOTING.md), also as searchable data in [errors.json](errors.json) and a filterable page, [errors.html](errors.html).
 

@@ -1558,3 +1558,91 @@ What the README does not spell out, and what matters for a paid install: Autheli
 
 - Buyer: office-stack buyers putting apps on the internet, and any client who has already had a password-guessing scare; MSP clients who need the same login policy across installs.
 - Sell: as the "one login, two-step check, every app" security add-on to the office stack — install plus wiring each app's proxy plus enrolling the client's users and writing the recovery procedure as the handover proof — priced per install once the first real setup has run. Price not set until then. The pitch is one line: strangers meet a locked door with two locks, your team signs in once.
+
+# FreeScout — a shared support inbox the team owns, no per-seat bill
+
+FreeScout is a free, self-hosted help desk and shared inbox in the shape of Help Scout or Zendesk: connect a support mailbox, and the whole team works one inbox together — assign conversations, leave internal notes, see when a teammate is already replying, send auto-replies, and keep unlimited agents, tickets and mailboxes. The README lists 33 languages and channels beyond email (WhatsApp, Telegram, Facebook, Slack, live chat) through modules. It runs on PHP/MySQL, light enough for ordinary shared hosting.
+
+- Source: https://github.com/freescout-help-desk/freescout, 4,709 stars, AGPL-3.0, checked 2026-12-13
+- License note: AGPL-3.0. Installing it on a client's own server for a fee is fine; if we modify the code and offer it as a service, the modifications must be open-sourced under AGPL. Official paid modules exist — never bundle or resell them; the client buys modules under their own name if they want them.
+
+## Status: NOT YET TESTED — handbook from the repo README, 2026-12-13
+
+No install has been run yet. The checks below are the gate before this is priced. Do not sell it until one real mailbox has run the full loop: customer writes in, gets assigned, gets answered, auto-reply fires.
+
+## Why this one matters now
+
+Small exporters and cross-border sellers already pay per seat for Zendesk/Help Scout/Freshdesk, or worse, share one mailbox password and step on each other. A support inbox is the rare self-hosted tool whose buyer already has a budget line — the pitch is not "free software", it is "stop paying per person, keep the customer history on your own server". It also sits next to our existing lines: the office stack gets its customer-facing piece, and an exporter client gets inquiry handling that does not depend on one person's phone. The honest boundary: mail deliverability still depends on the client's own mailbox and SMTP limits; FreeScout organises the work, it does not fix a bad sending reputation.
+
+## What to check on a real install (before this becomes a paid service)
+
+1. Install (Docker or PHP/MySQL) and connect a test mailbox over IMAP/SMTP: how long from start to first ticket, idle RAM?
+2. Full loop: inbound mail becomes a conversation, assign it, internal note, reply from the shared address, auto-reply on a second inbound.
+3. Collision detection: two agents open the same conversation — does the warning show?
+4. Canned responses and workflows: build three templates a seller would use (price quote, shipping time, after-sales) and time it.
+5. Spam and limits: send a burst, watch SMTP throttling and spam-folder behaviour; write down what the client's mailbox provider allows.
+6. Backup and restore: dump the database and files, restore on a fresh box, confirm conversations and attachments survive.
+7. Module boundary: list which channels are free core vs paid modules today, so quotes never promise a paid module as included.
+
+## If this becomes a paid setup
+
+- Buyer: small exporters, cross-border sellers, independent shops with 2-10 people answering customer mail.
+- Sell: install + mailbox wiring + templates + 30-minute training, then yearly upkeep. Price not set until the first real install; the test price to validate willingness is a one-off setup fee well under a year of per-seat SaaS for the same team.
+
+# CasaOS — an old computer becomes the family's cloud, one web page
+
+CasaOS is a home-server dashboard: install it on an old PC, a Raspberry Pi or a mini-PC, and one web page manages files and disks and installs Docker apps (Nextcloud, Home Assistant, Jellyfin, AdGuard and more) from an app store, no command line. The README names ZimaBoard, Intel NUC, Raspberry Pi and old computers, with a one-line install.
+
+- Source: https://github.com/IceWhaleTech/CasaOS, 37,857 stars, Apache-2.0, checked 2026-12-13
+- License note: Apache-2.0, commercial installs are fine. Keep the licence notice with any redistributed copy.
+
+## Status: NOT YET TESTED — handbook from the repo README, 2026-12-13
+
+No install has been run yet. Known risk to verify first: release pace has slowed (latest formal release v0.4.15, 2024-12-19, per search results 2026-12-13) while the team focuses on ZimaOS. Say that out loud to any buyer; the checks below decide whether it is a product or only a demo.
+
+## Why this one matters now
+
+Most households think a home NAS means buying a Synology for thousands; an old laptop plus free software does the photo/video/file job, and the only missing piece is someone to set it up. That is exactly our shape: a one-time install fee, the data stays in the buyer's home, and it is an entry product that later carries Nextcloud, backups and monitoring upkeep. The boundary is support cost: home hardware, home networks and "the disk died" calls can eat the margin, so backup responsibility must be written down before money changes hands.
+
+## What to check on a real install (before this becomes a paid service)
+
+1. Install on a spare machine or VM and time it: start to first login, then install two apps (files/photos and one more) from the store.
+2. Phone access: reach files and photos from a phone on home Wi-Fi, then decide the remote-access answer (Tailscale is already in the stack) and test it.
+3. Disk handling: add a second disk, confirm how storage pools and failures are surfaced; pull the disk and see what the UI says.
+4. Backup: set an automatic backup of the important folder to an external disk, restore one file, time both.
+5. Update path: check what upgrading CasaOS itself looks like today, given the slowed release pace.
+6. Handover test: can a non-technical person add a user and find a photo without help? Note every place they get stuck — that is the training script.
+
+## If this becomes a paid setup
+
+- Buyer: households with an idle old computer who want photos/files at home without a branded NAS bill; small studios are the stretch buyer.
+- Sell: remote install + disk setup + two apps + phone access + backup rule written down. Price not set until the first real install and the maintenance-pace question has an honest answer.
+
+# Karakeep — a bookmark library with AI tags that cannot be shut down on you
+
+Karakeep (formerly Hoarder) is a self-hosted bookmark and read-later library: save links, notes, images and PDFs, and it fetches titles and covers, auto-tags and summarises with AI (a local Ollama model works), full-text and semantic search, OCR on images, and full-page archiving so dead links keep their content. Browser extensions and iOS/Android apps exist. The README positions it openly as the replacement for Pocket, which Mozilla shut down.
+
+- Source: https://github.com/karakeep-app/karakeep, 31,216 stars, AGPL-3.0, checked 2026-12-13
+- License note: AGPL-3.0. Paid installs on a client's own server are fine; modified code offered as a service must be open-sourced. There is an official paid cloud — never present an install as the official service.
+
+## Status: NOT YET TESTED — handbook from the repo README, 2026-12-13
+
+No install has been run yet. The checks below are the gate before pricing, and the demand test matters as much as the install: personal users are famously unwilling to pay for bookmark tools.
+
+## Why this one matters now
+
+Pocket's shutdown left a real group of people holding exports and looking for a home, and "your library lives on your server, nobody can switch it off" is the same insurance argument as the rest of our stack — a platform closing is no longer hypothetical. Karakeep also pairs with the notes service (C): notes are what you write, Karakeep is what you collect, and local-model auto-tagging keeps the AI cost story inside the local-AI line. The honest boundary: free browser bookmarks are good enough for most people, so this is an add-on and a content hook first, a standalone product only if inquiries prove otherwise.
+
+## What to check on a real install (before this becomes a paid service)
+
+1. Docker install and first save: how long from start to first bookmark with cover and tags, idle RAM?
+2. Import: bring in a Pocket/Chrome export of a few hundred links; count failures and time it.
+3. AI tagging with a local Ollama model: tag quality on 50 real links, time per link, and what happens with no model configured.
+4. Search: full-text and semantic search on the imported set; archive a page, kill the original URL in a test, confirm the archive reads.
+5. Apps and extension: save from phone and browser, confirm sync and offline behaviour.
+6. Backup and export: dump everything, restore on a fresh box, and confirm a plain export exists that another tool could read.
+
+## If this becomes a paid setup
+
+- Buyer: researchers, creators and heavy collectors burned by Pocket; existing NAS/home-server clients as an add-on.
+- Sell: install + import + AI tagging wired to their local model. Price not set until the first real install and a demand test (tutorial post, count inquiries for a week) says people will pay.
